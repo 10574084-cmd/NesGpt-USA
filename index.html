@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="Mario GPT: emulador NES con asistente de IA y efectos de memoria en tiempo real.">
+  <title>Mario GPT 1.0.0</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Mario GPT inicio">
+        <span class="brand-icon">M</span>
+        <span><small>FAN PROJECT</small><strong>MARIO GPT <i>1.0.0</i></strong></span>
+      </a>
+      <div class="connection"><span class="status-light"></span><span id="overallStatus" data-kind="normal">Esperando ROM</span></div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel emulator-panel">
+        <div class="panel-heading">
+          <div><span class="overline">01 / EMULADOR</span><h1>Super Mario Bros.</h1></div>
+          <span class="version-tag">NES · 8-BIT</span>
+        </div>
+
+        <div class="screen-frame">
+          <div class="screen-top"><span>GAME WINDOW</span><span id="gameName">Sin juego</span></div>
+          <div id="game" aria-label="Pantalla del emulador NES">
+            <div class="screen-placeholder">
+              <div class="pixel-mushroom">●</div>
+              <strong>READY PLAYER</strong>
+              <span>Selecciona tu ROM para iniciar</span>
+            </div>
+          </div>
+          <div class="screen-footer"><span id="gameStatus">Esperando ROM</span><span>EMULATORJS 4.2.3</span></div>
+        </div>
+
+        <div class="rom-controls">
+          <label class="file-picker">
+            <input type="file" id="romInput" accept=".nes">
+            <span class="file-icon">＋</span>
+            <span>Elegir ROM <small>archivo .nes · se queda en tu navegador</small></span>
+          </label>
+          <span id="selectedRom" class="selected-rom">Ninguna ROM seleccionada</span>
+          <button id="loadGame" class="button button-primary" disabled>INICIAR JUEGO <span>↗</span></button>
+        </div>
+
+        <div class="memory-row">
+          <span class="memory-label">DOMINIOS NES</span>
+          <span id="memoryInfo">Los dominios aparecerán cuando inicie el juego.</span>
+        </div>
+
+        <div class="section-subhead"><span>EFECTOS EN VIVO</span><small>CAMBIOS EXPERIMENTALES · INTENSIDAD BAJA</small></div>
+        <div class="effect-grid">
+          <button data-mode="palettes" class="effect-button"><b>01</b><span>Colores</span></button>
+          <button data-mode="maps" class="effect-button"><b>02</b><span>Fondos / texto</span></button>
+          <button data-mode="sprites" class="effect-button"><b>03</b><span>Sprites</span></button>
+          <button data-mode="numbers" class="effect-button"><b>04</b><span>Valores</span></button>
+          <button data-mode="tiles" class="effect-button"><b>05</b><span>Tiles</span></button>
+          <button data-mode="all" class="effect-button effect-danger"><b>06</b><span>Mezclar todo</span></button>
+        </div>
+        <div class="toolbar">
+          <button id="undo" class="button button-muted" disabled>↶ Deshacer</button>
+          <button id="savePoint" class="button button-muted" disabled>＋ Guardar punto</button>
+          <button id="restorePoint" class="button button-muted" disabled>↺ Restaurar punto</button>
+          <button id="resetPage" class="button button-quiet">Reiniciar página</button>
+        </div>
+        <p class="fine-print">Los efectos pueden provocar glitches o bloquear el emulador. Usa Deshacer o reinicia la página si deja de responder.</p>
+      </section>
+
+      <aside class="panel assistant-panel">
+        <div class="panel-heading">
+          <div><span class="overline">02 / ASISTENTE</span><h2><span class="online-dot"></span> Mario GPT</h2></div>
+          <span class="version-tag">GROQ AI</span>
+        </div>
+
+        <div class="api-settings">
+          <label for="apiKey">GROQ API KEY</label>
+          <input id="apiKey" type="password" placeholder="Pega tu clave aquí (no se guarda)" autocomplete="off" spellcheck="false">
+          <div class="key-note"><span>●</span> Solo se usa en esta pestaña. Nunca la pegues en archivos del repositorio.</div>
+          <label for="model">MODELO</label>
+          <input id="model" type="text" value="openai/gpt-oss-120b" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="chat-heading"><span>CHAT DE CONTROL</span><button id="clearChat" class="text-button">Limpiar chat</button></div>
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <div class="prompt-area">
+          <textarea id="prompt" rows="3" placeholder="Ej.: Cambia los colores y deforma un poco los sprites…" aria-label="Mensaje para Mario GPT"></textarea>
+          <div class="prompt-bottom"><span>ENTER PARA ENVIAR · SHIFT + ENTER NUEVA LÍNEA</span><button id="sendPrompt" class="button button-primary">ENVIAR ↑</button></div>
+        </div>
+        <div class="assistant-note">
+          <strong>LO QUE PUEDE HACER ESTA VERSIÓN</strong>
+          <p>Aplicar efectos experimentales a memoria NES. Todavía no modifica de forma precisa la gravedad, los saltos, la cámara ni los controles.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>MARIO GPT 1.0.0 · FANMADE</span>
+      <span>ROM no incluida · Usa una copia que tengas derecho a utilizar</span>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/gh/10574084-cmd/HTMLRTC@c9f0a5076f7320bc82fe36e5f2b5ae2b0053846e/rtc-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
